@@ -2394,6 +2394,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get petitBooToolSeeAllResults => 'See all results';
+
+  @override
   String petitBooEventDateTime(String date, String time) {
     return '$date at $time';
   }

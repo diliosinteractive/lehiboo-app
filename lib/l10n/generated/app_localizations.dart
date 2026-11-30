@@ -4262,6 +4262,12 @@ abstract class AppLocalizations {
   /// **'Voir {count, plural, =1{1 événement} other{les {count} événements}}'**
   String petitBooToolViewEvents(int count);
 
+  /// Opens Explore with a Petit Boo search's criteria. No count: Petit Boo fetches a few events, Explore lists every match.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir tous les résultats'**
+  String get petitBooToolSeeAllResults;
+
   /// No description provided for @petitBooEventDateTime.
   ///
   /// In fr, this message translates to:

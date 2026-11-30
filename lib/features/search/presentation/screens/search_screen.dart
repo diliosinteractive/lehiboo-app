@@ -98,10 +98,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       }
       final filterNotifier = ref.read(eventFilterProvider.notifier);
       if (widget.initialFilter != null) {
-        filterNotifier.applyFilters(widget.initialFilter!);
-        if (widget.initialFilter!.categoriesSlugs.isNotEmpty) {
-          _trackCategoryView(widget.initialFilter!.categoriesSlugs.first);
-        }
+        _applyInitialFilter(widget.initialFilter!);
       } else if (widget.categorySlug != null ||
           widget.city != null ||
           widget.dateFilter != null) {
@@ -143,6 +140,29 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         }
       }
     });
+  }
+
+  /// go_router keys Explore's page by its path, query left out: opening
+  /// `/explore?…` while Explore is in the stack (under Petit Boo, say) keeps
+  /// this state, so [initState] never sees the new filter. Apply it once it
+  /// changes. An unchanged filter is a plain rebuild and keeps what the user
+  /// changed since.
+  @override
+  void didUpdateWidget(covariant SearchScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final filter = widget.initialFilter;
+    if (filter == null || filter == oldWidget.initialFilter) return;
+    // Providers can't change while the tree builds.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _applyInitialFilter(filter);
+    });
+  }
+
+  void _applyInitialFilter(EventFilter filter) {
+    ref.read(eventFilterProvider.notifier).applyFilters(filter);
+    if (filter.categoriesSlugs.isNotEmpty) {
+      _trackCategoryView(filter.categoriesSlugs.first);
+    }
   }
 
   @override
