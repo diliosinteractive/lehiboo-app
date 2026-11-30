@@ -397,6 +397,7 @@ EventFilter eventFilterFromQueryParams(Map<String, String> query) {
   final priceMax = _parseDouble(query['price_max']) ?? 500;
   final onlyFree =
       _parseBool(query['is_free']) || _parseBool(query['free_only']);
+  final paidOnly = query['price_type'] == 'paid';
   final hasPriceRange = priceMin > 0 || priceMax < 500;
 
   return EventFilter(
@@ -406,9 +407,11 @@ EventFilter eventFilterFromQueryParams(Map<String, String> query) {
     endDate: dateTo,
     priceFilterType: onlyFree
         ? PriceFilterType.free
-        : hasPriceRange
-            ? PriceFilterType.range
-            : null,
+        : paidOnly
+            ? PriceFilterType.paid
+            : hasPriceRange
+                ? PriceFilterType.range
+                : null,
     priceMin: priceMin,
     priceMax: priceMax,
     onlyFree: onlyFree,

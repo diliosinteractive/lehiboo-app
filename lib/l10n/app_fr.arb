@@ -1048,6 +1048,10 @@
       }
     }
   },
+  "petitBooToolSeeAllResults": "Voir tous les résultats",
+  "@petitBooToolSeeAllResults": {
+    "description": "Opens Explore with a Petit Boo search's criteria. No count: Petit Boo fetches a few events, Explore lists every match."
+  },
   "petitBooEventDateTime": "{date} à {time}",
   "@petitBooEventDateTime": {
     "placeholders": {

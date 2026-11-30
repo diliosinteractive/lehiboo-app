@@ -11,6 +11,7 @@ import '../../../../../domain/entities/taxonomy.dart';
 import '../../../../home/presentation/widgets/event_card.dart' as home;
 import '../../../../auth/presentation/providers/auth_session_key_provider.dart';
 import '../../../data/models/tool_schema_dto.dart';
+import '../../utils/search_explore_route.dart';
 import 'dynamic_tool_result_card.dart';
 
 /// Card displaying a horizontal list of events (favorites, search results)
@@ -130,14 +131,16 @@ class EventListCard extends ConsumerWidget {
           // Show more button
           if (total > 5)
             InkWell(
-              onTap: () => _navigateToAll(context),
+              onTap: () => _navigateToAll(context, actualData),
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      l10n.petitBooToolViewEvents(total),
+                      schema.name == 'searchEvents'
+                          ? l10n.petitBooToolSeeAllResults
+                          : l10n.petitBooToolViewEvents(total),
                       style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
@@ -187,11 +190,11 @@ class EventListCard extends ConsumerWidget {
     return [];
   }
 
-  void _navigateToAll(BuildContext context) {
+  void _navigateToAll(BuildContext context, Map<String, dynamic> data) {
     // Navigate based on tool name
     final route = switch (schema.name) {
       'getMyFavorites' => '/favorites',
-      'searchEvents' => '/explore',
+      'searchEvents' => exploreRouteForSearch(data['filters_applied']),
       _ => '/explore',
     };
     context.go(route);
