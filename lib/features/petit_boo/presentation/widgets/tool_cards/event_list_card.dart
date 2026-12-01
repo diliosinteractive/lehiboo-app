@@ -11,7 +11,7 @@ import '../../../../../domain/entities/taxonomy.dart';
 import '../../../../home/presentation/widgets/event_card.dart' as home;
 import '../../../../auth/presentation/providers/auth_session_key_provider.dart';
 import '../../../data/models/tool_schema_dto.dart';
-import '../../utils/search_explore_route.dart';
+import '../../utils/search_results_route.dart';
 import 'dynamic_tool_result_card.dart';
 
 /// Card displaying a horizontal list of events (favorites, search results)
@@ -190,14 +190,15 @@ class EventListCard extends ConsumerWidget {
     return [];
   }
 
+  /// Opens the full list over Petit Boo, so back returns to the chat. Both
+  /// routes are outside the bottom navigation: from a tab, back goes home.
   void _navigateToAll(BuildContext context, Map<String, dynamic> data) {
-    // Navigate based on tool name
     final route = switch (schema.name) {
       'getMyFavorites' => '/favorites',
-      'searchEvents' => exploreRouteForSearch(data['filters_applied']),
-      _ => '/explore',
+      'searchEvents' => searchResultsRoute(data['filters_applied']),
+      _ => '/search',
     };
-    context.go(route);
+    context.push(route);
   }
 
   Widget _buildEmptyState(BuildContext context) {
@@ -226,7 +227,7 @@ class EventListCard extends ConsumerWidget {
           ),
           if (schema.name == 'getMyFavorites')
             TextButton(
-              onPressed: () => context.go('/explore'),
+              onPressed: () => context.push('/search'),
               child: Text(context.l10n.navExplore),
             ),
         ],

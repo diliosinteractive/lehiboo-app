@@ -1,26 +1,30 @@
-/// The Explore route listing every event that matches a Petit Boo search.
+/// The route listing every event that matches a Petit Boo search.
+///
+/// It is the search screen outside the bottom navigation (`/search`): pushed
+/// over Petit Boo, back returns to the chat. Explore is a tab of the bottom
+/// navigation, where back returns to the home tab.
 ///
 /// Petit Boo sends the criteria it searched with as `filters_applied`, named
-/// as `/events/search` names them. Explore reads its filter from the route's
-/// query (`eventFilterFromQueryParams`) under the same names, except the text
-/// search. Criteria Explore has no filter for are left out.
-String exploreRouteForSearch(Object? filtersApplied) {
+/// as `/events/search` names them. The search screen reads its filter from the
+/// route's query (`eventFilterFromQueryParams`) under the same names, except
+/// the text search. Criteria it has no filter for are left out.
+String searchResultsRoute(Object? filtersApplied) {
   final query = <String, String>{};
   if (filtersApplied is Map) {
     for (final MapEntry(:key, :value) in filtersApplied.entries) {
-      final name = _exploreQueryNames[key];
+      final name = _searchQueryNames[key];
       final text = _queryValue(value);
       if (name != null && text != null) query[name] = text;
     }
   }
   return Uri(
-    path: '/explore',
+    path: '/search',
     queryParameters: query.isEmpty ? null : query,
   ).toString();
 }
 
-/// `/events/search` criteria → Explore query names.
-const _exploreQueryNames = {
+/// `/events/search` criteria → the search screen's query names.
+const _searchQueryNames = {
   'q': 'search',
   'location': 'location',
   'category': 'category',
