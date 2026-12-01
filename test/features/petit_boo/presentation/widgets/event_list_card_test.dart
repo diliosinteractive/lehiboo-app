@@ -52,36 +52,65 @@ Future<void> _pumpEvent(WidgetTester tester, Map<String, dynamic> event) {
   );
 }
 
-/// A search card with more events than it shows, on a router whose Explore
-/// route records the location it was opened with.
-Future<List<Uri>> _pumpSearchCard(
+const _favoritesSchema = ToolSchemaDto(
+  name: 'getMyFavorites',
+  description: 'Favorites',
+  displayType: 'event_list',
+  responseSchema: ToolResponseSchemaDto(
+    itemsKey: 'events',
+    totalKey: 'total',
+  ),
+);
+
+/// Where the app went from Petit Boo, and its router.
+typedef _Navigation = ({List<Uri> opened, GoRouter router});
+
+/// Petit Boo pushed over the home screen, as the app does, showing a card with
+/// more events than it shows. The screens it can lead to record the location
+/// they were opened with.
+Future<_Navigation> _pumpPetitBooCard(
   WidgetTester tester, {
-  required Map<String, dynamic> filtersApplied,
+  ToolSchemaDto schema = _schema,
+  Map<String, dynamic>? filtersApplied,
 }) async {
-  final explored = <Uri>[];
+  final opened = <Uri>[];
+  Widget destination(GoRouterState state, String label) {
+    opened.add(state.uri);
+    return Scaffold(body: Text(label));
+  }
+
   final router = GoRouter(
     routes: [
       GoRoute(
         path: '/',
+        builder: (context, state) => const Scaffold(body: Text('Accueil')),
+      ),
+      GoRoute(
+        path: '/petit-boo',
         builder: (context, state) => Scaffold(
           body: EventListCard(
-            schema: _schema,
+            schema: schema,
             data: {
               'events': [
                 for (var i = 0; i < 10; i++) {'title': 'Event $i'},
               ],
               'total': 10,
-              'filters_applied': filtersApplied,
+              if (filtersApplied != null) 'filters_applied': filtersApplied,
             },
           ),
         ),
       ),
       GoRoute(
+        path: '/search',
+        builder: (context, state) => destination(state, 'Recherche'),
+      ),
+      GoRoute(
         path: '/explore',
-        builder: (context, state) {
-          explored.add(state.uri);
-          return const Scaffold(body: Text('Explore'));
-        },
+        builder: (context, state) => destination(state, 'Explorer'),
+      ),
+      GoRoute(
+        path: '/favorites',
+        builder: (context, state) => destination(state, 'Favoris'),
       ),
     ],
   );
@@ -104,17 +133,19 @@ Future<List<Uri>> _pumpSearchCard(
       ),
     ),
   );
-  return explored;
+  router.push('/petit-boo');
+  await tester.pumpAndSettle();
+  return (opened: opened, router: router);
 }
 
-/// The filter Explore builds from the location it was opened with.
-EventFilter _exploreFilter(Uri location) =>
+/// The filter the search screen builds from the location it was opened with.
+EventFilter _searchFilter(Uri location) =>
     eventFilterFromQueryParams(location.queryParameters);
 
 void main() {
   group('Petit Boo search, see all results', () {
-    testWidgets('opens Explore with the search criteria', (tester) async {
-      final explored = await _pumpSearchCard(
+    testWidgets('opens the search with its criteria', (tester) async {
+      final (:opened, router: _) = await _pumpPetitBooCard(
         tester,
         filtersApplied: {
           'q': 'concert',
@@ -129,8 +160,8 @@ void main() {
       await tester.tap(find.text('Voir tous les résultats'));
       await tester.pumpAndSettle();
 
-      expect(explored, hasLength(1));
-      final filter = _exploreFilter(explored.single);
+      expect(opened, hasLength(1));
+      final filter = _searchFilter(opened.single);
       expect(filter.searchQuery, 'concert');
       expect(filter.citySlug, 'Valenciennes');
       expect(filter.categoriesSlugs, ['musique']);
@@ -141,7 +172,7 @@ void main() {
     });
 
     testWidgets('keeps a paid-only search paid-only', (tester) async {
-      final explored = await _pumpSearchCard(
+      final (:opened, router: _) = await _pumpPetitBooCard(
         tester,
         filtersApplied: {'location': 'Lille', 'price_type': 'paid'},
       );
@@ -149,16 +180,16 @@ void main() {
       await tester.tap(find.text('Voir tous les résultats'));
       await tester.pumpAndSettle();
 
-      final filter = _exploreFilter(explored.single);
+      final filter = _searchFilter(opened.single);
       expect(filter.citySlug, 'Lille');
       expect(filter.priceFilterType, PriceFilterType.paid);
       expect(filter.onlyFree, isFalse);
     });
 
-    testWidgets('leaves out criteria Explore has no filter for', (
+    testWidgets('leaves out criteria the search screen has no filter for', (
       tester,
     ) async {
-      final explored = await _pumpSearchCard(
+      final (:opened, router: _) = await _pumpPetitBooCard(
         tester,
         filtersApplied: {
           'location': 'Lille',
@@ -171,7 +202,46 @@ void main() {
       await tester.tap(find.text('Voir tous les résultats'));
       await tester.pumpAndSettle();
 
-      expect(explored.single.queryParameters, {'location': 'Lille'});
+      expect(opened.single.queryParameters, {'location': 'Lille'});
+    });
+
+    testWidgets('goes back to Petit Boo from the results', (tester) async {
+      final (:opened, :router) = await _pumpPetitBooCard(
+        tester,
+        filtersApplied: {'location': 'Lille'},
+      );
+
+      await tester.tap(find.text('Voir tous les résultats'));
+      await tester.pumpAndSettle();
+      expect(find.text('Recherche'), findsOneWidget);
+      expect(opened.single.path, '/search');
+
+      // The system back button.
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expect(find.text('Voir tous les résultats'), findsOneWidget);
+      expect(find.text('Accueil'), findsNothing);
+    });
+  });
+
+  group('Petit Boo favorites, view all', () {
+    testWidgets('opens the favorites and goes back to Petit Boo', (
+      tester,
+    ) async {
+      final (:opened, router: _) = await _pumpPetitBooCard(
+        tester,
+        schema: _favoritesSchema,
+      );
+
+      await tester.tap(find.text('Voir les 10 événements'));
+      await tester.pumpAndSettle();
+      expect(opened.single.path, '/favorites');
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      expect(find.text('Voir les 10 événements'), findsOneWidget);
     });
   });
 

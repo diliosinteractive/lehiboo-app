@@ -62,8 +62,9 @@ class _EmptyEventRepository implements EventRepository {
   }
 }
 
-/// Explore as `app_router.dart` builds it, plus a screen pushed over it the
-/// way the voice button pushes Petit Boo.
+/// Explore and the search screen outside the bottom navigation, as
+/// `app_router.dart` builds them, plus Petit Boo, which the voice button
+/// pushes over the current screen.
 GoRouter _router(String initialLocation) => GoRouter(
       initialLocation: initialLocation,
       routes: [
@@ -76,6 +77,17 @@ GoRouter _router(String initialLocation) => GoRouter(
               initialFilter:
                   params.isEmpty ? null : eventFilterFromQueryParams(params),
               searchBarOpensFilters: true,
+            );
+          },
+        ),
+        GoRoute(
+          path: '/search',
+          builder: (context, state) {
+            final params = Map<String, String>.from(state.uri.queryParameters)
+              ..remove('openFilter');
+            return SearchScreen(
+              initialFilter:
+                  params.isEmpty ? null : eventFilterFromQueryParams(params),
             );
           },
         ),
@@ -115,7 +127,7 @@ Future<(GoRouter, ProviderContainer)> _pumpExplore(
   );
   await tester.pumpAndSettle();
   final container = ProviderScope.containerOf(
-    tester.element(find.byType(SearchScreen)),
+    tester.element(find.byType(MaterialApp)),
   );
   return (router, container);
 }
@@ -152,5 +164,27 @@ void main() {
     final filter = container.read(eventFilterProvider);
     expect(filter.searchQuery, 'concert');
     expect(filter.citySlug, 'lille');
+  });
+
+  testWidgets('shows a Petit Boo search over the chat, and goes back to it',
+      (tester) async {
+    final (router, container) = await _pumpExplore(
+      tester,
+      location: '/petit-boo',
+    );
+
+    router.push('/search?search=concert&location=Valenciennes');
+    await tester.pumpAndSettle();
+
+    final filter = container.read(eventFilterProvider);
+    expect(filter.searchQuery, 'concert');
+    expect(filter.citySlug, 'Valenciennes');
+
+    // The search screen's own back arrow.
+    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Petit Boo'), findsOneWidget);
+    expect(find.byType(SearchScreen), findsNothing);
   });
 }
