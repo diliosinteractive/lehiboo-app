@@ -142,6 +142,7 @@ _$EventDtoImpl _$$EventDtoImplFromJson(Map<String, dynamic> json) =>
       isParticipating: json['is_participating'] == null
           ? false
           : _parseBool(json['is_participating']),
+      isEnded: json['is_ended'] == null ? false : _parseBool(json['is_ended']),
       externalTicketingUrl: _parseStringOrNull(json['external_ticketing_url']),
       otherServices: _parseMapOrNull(json['other_services']),
       entryTypeId: _parseIntOrNull(json['entry_type_id']),
@@ -243,6 +244,7 @@ Map<String, dynamic> _$$EventDtoImplToJson(_$EventDtoImpl instance) =>
       'is_discovery': instance.isDiscovery,
       'participation_count': instance.participationCount,
       'is_participating': instance.isParticipating,
+      'is_ended': instance.isEnded,
       'external_ticketing_url': instance.externalTicketingUrl,
       'other_services': instance.otherServices,
       'entry_type_id': instance.entryTypeId,

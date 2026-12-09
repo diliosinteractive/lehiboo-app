@@ -316,4 +316,12 @@ void main() {
       expect(related.relatedEvents, isEmpty);
     });
   });
+
+  test('carries the ended flag of the event detail', () {
+    EventDto dto(Map<String, dynamic> extra) => EventDto.fromJson(
+        {'id': 1, 'uuid': 'u', 'title': 't', 'slug': 's', ...extra});
+
+    expect(EventMapper.toEvent(dto({'is_ended': true})).isEnded, isTrue);
+    expect(EventMapper.toEvent(dto({})).isEnded, isFalse);
+  });
 }

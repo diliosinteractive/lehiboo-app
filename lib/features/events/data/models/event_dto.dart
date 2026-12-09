@@ -208,6 +208,9 @@ class EventDto with _$EventDto {
     @JsonKey(name: 'is_participating', fromJson: _parseBool)
     @Default(false)
     bool isParticipating,
+    @JsonKey(name: 'is_ended', fromJson: _parseBool)
+    @Default(false)
+    bool isEnded,
     @JsonKey(name: 'external_ticketing_url', fromJson: _parseStringOrNull)
     String? externalTicketingUrl,
 

@@ -647,6 +647,25 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
             children: [
               const SizedBox(height: 20),
 
+              // 1b. Activité terminée : bandeau puis activités similaires en tête
+              if (event.isEnded) ...[
+                _buildEndedBanner(),
+                similarEventsAsync.maybeWhen(
+                  data: (similarEvents) => similarEvents.isNotEmpty
+                      ? Padding(
+                          padding: const EdgeInsets.only(top: 16),
+                          child: EventSimilarCarousel(
+                            events: similarEvents,
+                            ownerSession: owner,
+                            currentEventId: event.id,
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                  orElse: () => const SizedBox.shrink(),
+                ),
+                const SizedBox(height: 24),
+              ],
+
               // 2. Badges (sans le prix qui va sous le titre)
               if (event.isFeatured || event.isRecommended)
                 Padding(
@@ -845,18 +864,19 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
                 const SizedBox(height: 24),
               ],
 
-              // 13. Événements similaires
-              similarEventsAsync.when(
-                data: (similarEvents) => similarEvents.isNotEmpty
-                    ? EventSimilarCarousel(
-                        events: similarEvents,
-                        ownerSession: owner,
-                        currentEventId: event.id,
-                      )
-                    : const SizedBox.shrink(),
-                loading: () => const SizedBox.shrink(),
-                error: (_, __) => const SizedBox.shrink(),
-              ),
+              // 13. Événements similaires (déjà en tête si terminée)
+              if (!event.isEnded)
+                similarEventsAsync.when(
+                  data: (similarEvents) => similarEvents.isNotEmpty
+                      ? EventSimilarCarousel(
+                          events: similarEvents,
+                          ownerSession: owner,
+                          currentEventId: event.id,
+                        )
+                      : const SizedBox.shrink(),
+                  loading: () => const SizedBox.shrink(),
+                  error: (_, __) => const SizedBox.shrink(),
+                ),
 
               // 14. Espace pour la sticky bar
               SizedBox(height: MediaQuery.of(context).padding.bottom + 100),
@@ -864,6 +884,46 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildEndedBanner() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: Colors.grey.shade300),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Icon(Icons.event_busy, size: 20, color: HbColors.textPrimary),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.l10n.eventEndedTitle,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: HbColors.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    context.l10n.eventEndedText,
+                    style: TextStyle(fontSize: 13, color: Colors.grey.shade700),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
