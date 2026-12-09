@@ -10317,6 +10317,18 @@ abstract class AppLocalizations {
   /// **'Événements similaires'**
   String get eventSimilarEvents;
 
+  /// No description provided for @eventEndedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette activité est terminée'**
+  String get eventEndedTitle;
+
+  /// No description provided for @eventEndedText.
+  ///
+  /// In fr, this message translates to:
+  /// **'La page reste en ligne pour mémoire. D\'autres activités vous attendent :'**
+  String get eventEndedText;
+
   /// No description provided for @eventPeopleWatching.
   ///
   /// In fr, this message translates to:

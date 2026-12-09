@@ -185,6 +185,9 @@ class Event extends Equatable {
   final int? participationCount;
   final bool isParticipating;
 
+  /// All active dates are past: the page stays readable, marked as ended.
+  final bool isEnded;
+
   /// Spec §4.9: when set, the mobile UI opens this URL instead of the
   /// in-app booking flow.
   final String? externalTicketingUrl;
@@ -309,6 +312,7 @@ class Event extends Equatable {
     this.isDiscovery = false,
     this.participationCount,
     this.isParticipating = false,
+    this.isEnded = false,
     this.externalTicketingUrl,
   });
 
@@ -689,6 +693,7 @@ class Event extends Equatable {
     bool? isDiscovery,
     int? participationCount,
     bool? isParticipating,
+    bool? isEnded,
     String? externalTicketingUrl,
   }) {
     return Event(
@@ -814,6 +819,7 @@ class Event extends Equatable {
       isDiscovery: isDiscovery ?? this.isDiscovery,
       participationCount: participationCount ?? this.participationCount,
       isParticipating: isParticipating ?? this.isParticipating,
+      isEnded: isEnded ?? this.isEnded,
       externalTicketingUrl: externalTicketingUrl ?? this.externalTicketingUrl,
     );
   }
@@ -937,6 +943,7 @@ class Event extends Equatable {
         isDiscovery,
         participationCount,
         isParticipating,
+        isEnded,
         externalTicketingUrl,
       ];
 }

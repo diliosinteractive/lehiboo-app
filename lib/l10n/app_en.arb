@@ -2543,6 +2543,8 @@
   "eventSourceInfo": "Info source: ",
   "eventRelatedActivities": "Related activities",
   "eventSimilarEvents": "Similar events",
+  "eventEndedTitle": "This activity has ended",
+  "eventEndedText": "This page stays online for the record. Other activities are waiting for you:",
   "eventPeopleWatching": "{count, plural, =1{1 person watching} other{{count} people watching}}",
   "@eventPeopleWatching": {
     "placeholders": {

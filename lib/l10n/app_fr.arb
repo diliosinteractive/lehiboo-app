@@ -3091,6 +3091,8 @@
   "eventSourceInfo": "Source infos : ",
   "eventRelatedActivities": "Activités associées",
   "eventSimilarEvents": "Événements similaires",
+  "eventEndedTitle": "Cette activité est terminée",
+  "eventEndedText": "La page reste en ligne pour mémoire. D'autres activités vous attendent :",
   "eventPeopleWatching": "{count, plural, =1{1 personne regarde} other{{count} personnes regardent}}",
   "@eventPeopleWatching": {
     "placeholders": {

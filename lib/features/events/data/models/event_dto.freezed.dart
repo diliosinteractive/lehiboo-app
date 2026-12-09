@@ -229,6 +229,8 @@ mixin _$EventDto {
   int? get participationCount => throw _privateConstructorUsedError;
   @JsonKey(name: 'is_participating', fromJson: _parseBool)
   bool get isParticipating => throw _privateConstructorUsedError;
+  @JsonKey(name: 'is_ended', fromJson: _parseBool)
+  bool get isEnded => throw _privateConstructorUsedError;
   @JsonKey(name: 'external_ticketing_url', fromJson: _parseStringOrNull)
   String? get externalTicketingUrl =>
       throw _privateConstructorUsedError; // §4.10 Services & attributes
@@ -397,6 +399,7 @@ abstract class $EventDtoCopyWith<$Res> {
       @JsonKey(name: 'is_discovery', fromJson: _parseBool) bool isDiscovery,
       @JsonKey(name: 'participation_count', fromJson: _parseIntOrNull) int? participationCount,
       @JsonKey(name: 'is_participating', fromJson: _parseBool) bool isParticipating,
+      @JsonKey(name: 'is_ended', fromJson: _parseBool) bool isEnded,
       @JsonKey(name: 'external_ticketing_url', fromJson: _parseStringOrNull) String? externalTicketingUrl,
       @JsonKey(name: 'other_services', fromJson: _parseMapOrNull) Map<String, dynamic>? otherServices,
       @JsonKey(name: 'entry_type_id', fromJson: _parseIntOrNull) int? entryTypeId,
@@ -521,6 +524,7 @@ class _$EventDtoCopyWithImpl<$Res, $Val extends EventDto>
     Object? isDiscovery = null,
     Object? participationCount = freezed,
     Object? isParticipating = null,
+    Object? isEnded = null,
     Object? externalTicketingUrl = freezed,
     Object? otherServices = freezed,
     Object? entryTypeId = freezed,
@@ -892,6 +896,10 @@ class _$EventDtoCopyWithImpl<$Res, $Val extends EventDto>
           ? _value.isParticipating
           : isParticipating // ignore: cast_nullable_to_non_nullable
               as bool,
+      isEnded: null == isEnded
+          ? _value.isEnded
+          : isEnded // ignore: cast_nullable_to_non_nullable
+              as bool,
       externalTicketingUrl: freezed == externalTicketingUrl
           ? _value.externalTicketingUrl
           : externalTicketingUrl // ignore: cast_nullable_to_non_nullable
@@ -1184,6 +1192,7 @@ abstract class _$$EventDtoImplCopyWith<$Res>
       @JsonKey(name: 'is_discovery', fromJson: _parseBool) bool isDiscovery,
       @JsonKey(name: 'participation_count', fromJson: _parseIntOrNull) int? participationCount,
       @JsonKey(name: 'is_participating', fromJson: _parseBool) bool isParticipating,
+      @JsonKey(name: 'is_ended', fromJson: _parseBool) bool isEnded,
       @JsonKey(name: 'external_ticketing_url', fromJson: _parseStringOrNull) String? externalTicketingUrl,
       @JsonKey(name: 'other_services', fromJson: _parseMapOrNull) Map<String, dynamic>? otherServices,
       @JsonKey(name: 'entry_type_id', fromJson: _parseIntOrNull) int? entryTypeId,
@@ -1315,6 +1324,7 @@ class __$$EventDtoImplCopyWithImpl<$Res>
     Object? isDiscovery = null,
     Object? participationCount = freezed,
     Object? isParticipating = null,
+    Object? isEnded = null,
     Object? externalTicketingUrl = freezed,
     Object? otherServices = freezed,
     Object? entryTypeId = freezed,
@@ -1686,6 +1696,10 @@ class __$$EventDtoImplCopyWithImpl<$Res>
           ? _value.isParticipating
           : isParticipating // ignore: cast_nullable_to_non_nullable
               as bool,
+      isEnded: null == isEnded
+          ? _value.isEnded
+          : isEnded // ignore: cast_nullable_to_non_nullable
+              as bool,
       externalTicketingUrl: freezed == externalTicketingUrl
           ? _value.externalTicketingUrl
           : externalTicketingUrl // ignore: cast_nullable_to_non_nullable
@@ -1865,6 +1879,7 @@ class _$EventDtoImpl implements _EventDto {
       @JsonKey(name: 'is_discovery', fromJson: _parseBool) this.isDiscovery = false,
       @JsonKey(name: 'participation_count', fromJson: _parseIntOrNull) this.participationCount,
       @JsonKey(name: 'is_participating', fromJson: _parseBool) this.isParticipating = false,
+      @JsonKey(name: 'is_ended', fromJson: _parseBool) this.isEnded = false,
       @JsonKey(name: 'external_ticketing_url', fromJson: _parseStringOrNull) this.externalTicketingUrl,
       @JsonKey(name: 'other_services', fromJson: _parseMapOrNull) final Map<String, dynamic>? otherServices,
       @JsonKey(name: 'entry_type_id', fromJson: _parseIntOrNull) this.entryTypeId,
@@ -2417,6 +2432,9 @@ class _$EventDtoImpl implements _EventDto {
   @JsonKey(name: 'is_participating', fromJson: _parseBool)
   final bool isParticipating;
   @override
+  @JsonKey(name: 'is_ended', fromJson: _parseBool)
+  final bool isEnded;
+  @override
   @JsonKey(name: 'external_ticketing_url', fromJson: _parseStringOrNull)
   final String? externalTicketingUrl;
 // §4.10 Services & attributes
@@ -2465,7 +2483,7 @@ class _$EventDtoImpl implements _EventDto {
 
   @override
   String toString() {
-    return 'EventDto(id: $id, uuid: $uuid, internalId: $internalId, title: $title, slug: $slug, excerpt: $excerpt, content: $content, fullDescription: $fullDescription, featuredImage: $featuredImage, thumbnail: $thumbnail, gallery: $gallery, category: $category, thematique: $thematique, dates: $dates, location: $location, pricing: $pricing, availability: $availability, ratings: $ratings, organizer: $organizer, tags: $tags, ticketTypes: $ticketTypes, tickets: $tickets, timeSlots: $timeSlots, calendar: $calendar, recurrence: $recurrence, extraServices: $extraServices, indicativePrices: $indicativePrices, services: $services, venueType: $venueType, isFeatured: $isFeatured, coupons: $coupons, seatConfig: $seatConfig, externalBooking: $externalBooking, eventType: $eventType, eventTypeMode: $eventTypeMode, eventTag: $eventTag, targetAudience: $targetAudience, targetAudiences: $targetAudiences, bookingMode: $bookingMode, discoveryPricingType: $discoveryPricingType, locationDetails: $locationDetails, coOrganizers: $coOrganizers, socialMedia: $socialMedia, primaryCategory: $primaryCategory, categories: $categories, relatedEvents: $relatedEvents, slots: $slots, venueData: $venueData, creationSource: $creationSource, originalOrganizerName: $originalOrganizerName, themes: $themes, emotions: $emotions, isFavorite: $isFavorite, isMembersOnly: $isMembersOnly, version: $version, calendarMode: $calendarMode, timezone: $timezone, venueName: $venueName, venueAddress: $venueAddress, city: $city, postalCode: $postalCode, country: $country, addressSource: $addressSource, venueId: $venueId, startDate: $startDate, endDate: $endDate, priceFrom: $priceFrom, allInclusivePriceFrom: $allInclusivePriceFrom, isFree: $isFree, capacityGlobal: $capacityGlobal, saleStartAt: $saleStartAt, saleEndAt: $saleEndAt, allowCancellation: $allowCancellation, cancelBeforeHours: $cancelBeforeHours, vendorCancellationPolicy: $vendorCancellationPolicy, generateQrCodes: $generateQrCodes, status: $status, visibility: $visibility, isPasswordProtected: $isPasswordProtected, hasPassword: $hasPassword, publishedAt: $publishedAt, scheduledPublishAt: $scheduledPublishAt, isActive: $isActive, isOnSale: $isOnSale, isLive: $isLive, canAcceptBookings: $canAcceptBookings, canAcceptDiscovery: $canAcceptDiscovery, isDiscovery: $isDiscovery, participationCount: $participationCount, isParticipating: $isParticipating, externalTicketingUrl: $externalTicketingUrl, otherServices: $otherServices, entryTypeId: $entryTypeId, eventTagId: $eventTagId, metaTitle: $metaTitle, metaDescription: $metaDescription, meta: $meta, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'EventDto(id: $id, uuid: $uuid, internalId: $internalId, title: $title, slug: $slug, excerpt: $excerpt, content: $content, fullDescription: $fullDescription, featuredImage: $featuredImage, thumbnail: $thumbnail, gallery: $gallery, category: $category, thematique: $thematique, dates: $dates, location: $location, pricing: $pricing, availability: $availability, ratings: $ratings, organizer: $organizer, tags: $tags, ticketTypes: $ticketTypes, tickets: $tickets, timeSlots: $timeSlots, calendar: $calendar, recurrence: $recurrence, extraServices: $extraServices, indicativePrices: $indicativePrices, services: $services, venueType: $venueType, isFeatured: $isFeatured, coupons: $coupons, seatConfig: $seatConfig, externalBooking: $externalBooking, eventType: $eventType, eventTypeMode: $eventTypeMode, eventTag: $eventTag, targetAudience: $targetAudience, targetAudiences: $targetAudiences, bookingMode: $bookingMode, discoveryPricingType: $discoveryPricingType, locationDetails: $locationDetails, coOrganizers: $coOrganizers, socialMedia: $socialMedia, primaryCategory: $primaryCategory, categories: $categories, relatedEvents: $relatedEvents, slots: $slots, venueData: $venueData, creationSource: $creationSource, originalOrganizerName: $originalOrganizerName, themes: $themes, emotions: $emotions, isFavorite: $isFavorite, isMembersOnly: $isMembersOnly, version: $version, calendarMode: $calendarMode, timezone: $timezone, venueName: $venueName, venueAddress: $venueAddress, city: $city, postalCode: $postalCode, country: $country, addressSource: $addressSource, venueId: $venueId, startDate: $startDate, endDate: $endDate, priceFrom: $priceFrom, allInclusivePriceFrom: $allInclusivePriceFrom, isFree: $isFree, capacityGlobal: $capacityGlobal, saleStartAt: $saleStartAt, saleEndAt: $saleEndAt, allowCancellation: $allowCancellation, cancelBeforeHours: $cancelBeforeHours, vendorCancellationPolicy: $vendorCancellationPolicy, generateQrCodes: $generateQrCodes, status: $status, visibility: $visibility, isPasswordProtected: $isPasswordProtected, hasPassword: $hasPassword, publishedAt: $publishedAt, scheduledPublishAt: $scheduledPublishAt, isActive: $isActive, isOnSale: $isOnSale, isLive: $isLive, canAcceptBookings: $canAcceptBookings, canAcceptDiscovery: $canAcceptDiscovery, isDiscovery: $isDiscovery, participationCount: $participationCount, isParticipating: $isParticipating, isEnded: $isEnded, externalTicketingUrl: $externalTicketingUrl, otherServices: $otherServices, entryTypeId: $entryTypeId, eventTagId: $eventTagId, metaTitle: $metaTitle, metaDescription: $metaDescription, meta: $meta, createdAt: $createdAt, updatedAt: $updatedAt)';
   }
 
   @override
@@ -2605,6 +2623,7 @@ class _$EventDtoImpl implements _EventDto {
             (identical(other.isDiscovery, isDiscovery) || other.isDiscovery == isDiscovery) &&
             (identical(other.participationCount, participationCount) || other.participationCount == participationCount) &&
             (identical(other.isParticipating, isParticipating) || other.isParticipating == isParticipating) &&
+            (identical(other.isEnded, isEnded) || other.isEnded == isEnded) &&
             (identical(other.externalTicketingUrl, externalTicketingUrl) || other.externalTicketingUrl == externalTicketingUrl) &&
             const DeepCollectionEquality().equals(other._otherServices, _otherServices) &&
             (identical(other.entryTypeId, entryTypeId) || other.entryTypeId == entryTypeId) &&
@@ -2710,6 +2729,7 @@ class _$EventDtoImpl implements _EventDto {
         isDiscovery,
         participationCount,
         isParticipating,
+        isEnded,
         externalTicketingUrl,
         const DeepCollectionEquality().hash(_otherServices),
         entryTypeId,
@@ -2882,6 +2902,7 @@ abstract class _EventDto implements EventDto {
       final int? participationCount,
       @JsonKey(name: 'is_participating', fromJson: _parseBool)
       final bool isParticipating,
+      @JsonKey(name: 'is_ended', fromJson: _parseBool) final bool isEnded,
       @JsonKey(name: 'external_ticketing_url', fromJson: _parseStringOrNull)
       final String? externalTicketingUrl,
       @JsonKey(name: 'other_services', fromJson: _parseMapOrNull)
@@ -3172,6 +3193,9 @@ abstract class _EventDto implements EventDto {
   @override
   @JsonKey(name: 'is_participating', fromJson: _parseBool)
   bool get isParticipating;
+  @override
+  @JsonKey(name: 'is_ended', fromJson: _parseBool)
+  bool get isEnded;
   @override
   @JsonKey(name: 'external_ticketing_url', fromJson: _parseStringOrNull)
   String? get externalTicketingUrl;

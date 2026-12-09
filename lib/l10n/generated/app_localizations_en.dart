@@ -6003,6 +6003,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventSimilarEvents => 'Similar events';
 
   @override
+  String get eventEndedTitle => 'This activity has ended';
+
+  @override
+  String get eventEndedText =>
+      'This page stays online for the record. Other activities are waiting for you:';
+
+  @override
   String eventPeopleWatching(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

@@ -306,6 +306,7 @@ class EventMapper {
       isDiscovery: dto.isDiscovery,
       participationCount: dto.participationCount,
       isParticipating: dto.isParticipating,
+      isEnded: dto.isEnded,
       externalTicketingUrl: dto.externalTicketingUrl,
     );
   }
